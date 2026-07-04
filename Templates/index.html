@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuroScan — Parkinson's Detection</title>
+  <link rel="stylesheet" href="static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">NeuroScan</span>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-tab="predict">Predict</button>
+        <button class="nav-btn" data-tab="compare">Model Comparison</button>
+        <button class="nav-btn" data-tab="stats">Dataset Stats</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Voice Biomarker Analysis</p>
+      <h1 class="hero-title">Parkinson's<br/>Early Detection</h1>
+      <p class="hero-sub">Enter vocal feature measurements to assess Parkinson's disease likelihood using an SVM model trained on clinical voice recordings.</p>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-num" id="hero-accuracy">—</span>
+      <span class="badge-label">Test Accuracy</span>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- PREDICT TAB -->
+    <div class="tab-panel active" id="tab-predict">
+
+      <div class="predict-layout">
+
+        <!-- Input Form -->
+        <div class="card form-card">
+          <div class="card-header">
+            <h2>Vocal Feature Inputs</h2>
+            <p>All fields are required. Values sourced from clinical voice analysis.</p>
+          </div>
+
+          <div class="form-grid" id="featureForm">
+            <!-- Filled dynamically by JS -->
+            <div class="loading-form">Loading features…</div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-ghost" id="fillSampleBtn">Fill Sample Data</button>
+            <button class="btn btn-primary" id="predictBtn">Run Analysis</button>
+          </div>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="card result-card" id="resultPanel">
+          <div class="result-placeholder">
+            <span class="placeholder-icon">◈</span>
+            <p>Enter values and run analysis to see prediction</p>
+          </div>
+
+          <div class="result-content hidden" id="resultContent">
+            <div class="result-verdict" id="resultVerdict">
+              <span class="verdict-icon" id="verdictIcon"></span>
+              <h3 class="verdict-label" id="verdictLabel"></h3>
+              <p class="verdict-confidence" id="verdictConfidence"></p>
+            </div>
+
+            <div class="prob-bars">
+              <div class="prob-row">
+                <span class="prob-name">Healthy</span>
+                <div class="prob-track">
+                  <div class="prob-fill healthy" id="barHealthy"></div>
+                </div>
+                <span class="prob-pct" id="pctHealthy"></span>
+              </div>
+              <div class="prob-row">
+                <span class="prob-name">Parkinson's</span>
+                <div class="prob-track">
+                  <div class="prob-fill parkinsons" id="barParkinsons"></div>
+                </div>
+                <span class="prob-pct" id="pctParkinsons"></span>
+              </div>
+            </div>
+
+            <p class="result-disclaimer">This tool is for research purposes only. Consult a medical professional for diagnosis.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COMPARE TAB -->
+    <div class="tab-panel" id="tab-compare">
+      <div class="card">
+        <div class="card-header">
+          <h2>Model Comparison</h2>
+          <p>Training and testing accuracy across six classifiers.</p>
+        </div>
+        <div id="comparisonContent">
+          <button class="btn btn-primary load-btn" id="loadCompareBtn">Load Comparison</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS TAB -->
+    <div class="tab-panel" id="tab-stats">
+      <div class="card">
+        <div class="card-header">
+          <h2>Dataset Overview</h2>
+          <p>Distribution and feature means from the UCI Parkinson's dataset.</p>
+        </div>
+        <div id="statsContent">
+          <button class="btn btn-primary load-btn" id="loadStatsBtn">Load Stats</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built on the <a href="https://archive.ics.uci.edu/ml/datasets/parkinsons" target="_blank">UCI Parkinson's Dataset</a> · For research use only</p>
+  </footer>
+
+  <script src="static/main.js"></script>
+</body>
+</html>

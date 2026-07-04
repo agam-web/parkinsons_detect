@@ -1,0 +1,33 @@
+# ==========================================
+# Python & Environment Virtualization Caches
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+ENV/
+env/
+.venv/
+
+# ==========================================
+# Trained ML Models & Compressed Binary Artifacts
+# ==========================================
+*.pkl
+*.pickle
+*.joblib
+# Keep your Data folder tracked, but ignore large data artifacts inside it
+# Data/*
+
+# ==========================================
+# Web Environment & Upload Cache Staging
+# ==========================================
+uploads/
+.cache/
+
+# ==========================================
+# IDE Configurations & System Artifacts (macOS / Windows)
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
